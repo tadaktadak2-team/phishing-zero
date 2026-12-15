@@ -2,7 +2,5 @@ fastapi
 uvicorn[standard]
 pydantic
 python-dotenv
-
-# 테스트용
 pytest
 httpx
