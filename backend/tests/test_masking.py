@@ -1,4 +1,4 @@
-from app.domain.security.masking import mask, mask_account, mask_card, mask_phone
+from app.domain.security.masking import mask, mask_account, mask_card, mask_name, mask_phone
 
 
 def test_하이픈_있는_번호():
@@ -53,3 +53,28 @@ def test_대표번호는_그대로():
 def test_전체_마스킹():
     text = "010-1234-5678로 연락, 계좌 110-123-456789"
     assert mask(text) == "***-****-****로 연락, 계좌 ***-***-******"
+
+    
+
+def test_이름_님():
+    assert mask_name("홍길동님 택배가 도착했습니다") == "***님 택배가 도착했습니다"
+
+
+def test_이름_고객님():
+    assert mask_name("[Web발신] 김민수 고객님 결제 완료") == "[Web발신] *** 고객님 결제 완료"
+
+
+def test_이름_씨():
+    assert mask_name("박하은씨 확인 바랍니다") == "***씨 확인 바랍니다"
+
+
+def test_고객님은_그대로():
+    assert mask_name("고객님 주소를 확인해 주세요") == "고객님 주소를 확인해 주세요"
+
+
+def test_택배기사님은_그대로():
+    assert mask_name("택배기사님이 방문 예정") == "택배기사님이 방문 예정"
+
+
+def test_선생님은_그대로():
+    assert mask_name("선생님 안녕하세요") == "선생님 안녕하세요"

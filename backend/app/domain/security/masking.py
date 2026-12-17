@@ -16,6 +16,16 @@ ACCOUNT_KEYWORD_PATTERN = re.compile(
     r"(\d{10,14})(?!\d)"
 )
 
+# 이름: 한글 2~4글자 바로 뒤에 "님, 고객님, 회원님, 씨"가 붙은 경우
+NAME_PATTERN = re.compile(r"(?<![가-힣])([가-힣]{2,4})(\s?)(고객님|회원님|님|씨)")
+
+# 이 단어로 끝나면 이름이 아니라 호칭이라서 가리지 않음 (고객님, 택배기사님, 선생님 등)
+NOT_NAME_ENDINGS = (
+    "고객", "회원", "기사", "선생", "사장", "부장", "과장", "대리", "팀장", "실장",
+    "원장", "교수", "엄마", "아빠", "언니", "오빠", "누나", "형", "담당자", "관리자",
+    "수령인", "판매자", "구매자", "사용자", "택배",
+)
+
 
 def mask_phone(text: str) -> str:
     """휴대폰 번호를 ***-****-**** 로 가림"""
@@ -41,6 +51,19 @@ def mask_account(text: str) -> str:
     return ACCOUNT_KEYWORD_PATTERN.sub(lambda m: m.group(1) + "**********", text)
 
 
+
+def _mask_if_name(match: re.Match) -> str:
+    word = match.group(1)
+    if word.endswith(NOT_NAME_ENDINGS):
+        return match.group()
+    return "***" + match.group(2) + match.group(3)
+
+
+def mask_name(text: str) -> str:
+    """이름을 ***로 가림 (님·고객님·회원님·씨 앞의 이름)"""
+    return NAME_PATTERN.sub(_mask_if_name, text)
+
+
 def mask(text: str) -> str:
     """외부 AI로 보내기 전에 개인정보를 가림
     순서가 중요함: 전화번호 → 카드번호 → 계좌번호 (카드번호가 계좌번호로 잘못 잡히지 않게)
@@ -48,4 +71,7 @@ def mask(text: str) -> str:
     text = mask_phone(text)
     text = mask_card(text)
     text = mask_account(text)
+    text = mask_name(text)
     return text
+
+   
