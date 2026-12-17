@@ -18,27 +18,37 @@ frontend/src/
     └── api/                # 공용 API client (서버 주소 설정)
 ```
 
-결과 화면 카드 담당: 위험도 배지 = 팀원 B / 위험 신호 카드 = 팀장 / 판단 이유·대처법 카드 = 팀원 A
+결과 화면 카드 담당
+- 위험도 배지: 동주
+- 위험 신호 카드: 하은
+- 판단 이유·대처법 카드: 준휘
 
-## Expo 프로젝트 만들기 (0주차에 한 명만, 한 번만)
+## 처음 한 번만: 설치
 
-이 폴더에는 아직 Expo 프로젝트가 없습니다. 0주차에 한 명이 아래 순서로 만들어서 올립니다.
-
-1. 저장소 맨 위 폴더(phishing-zero)에서 터미널 열기
-2. 임시 폴더에 Expo 프로젝트 만들기
+1. 패키지 설치
    ```
-   npx create-expo-app@latest expo-temp --template blank
+   cd frontend
+   npm install
    ```
-3. `expo-temp` 안의 파일을 **숨김 파일까지 전부** `frontend/` 안으로 옮기기
-4. 빈 `expo-temp` 폴더 삭제
-5. 실행 확인 후 커밋, push
+2. `.env.example`을 복사해서 `.env` 파일을 만들고, 내 노트북 IP로 바꾸기
+   - Windows: `copy .env.example .env` / Mac: `cp .env.example .env`
+   - IP 확인: Windows는 `ipconfig` (Wi-Fi의 IPv4 주소), Mac은 `ipconfig getifaddr en0`
+   - 예: `EXPO_PUBLIC_API_URL=http://192.168.0.15:8000`
 
-## 실행 방법 (Expo 프로젝트를 만든 뒤)
+## 실행
 
-```
-cd frontend
-npm install
-npx expo start
-```
+1. 서버를 먼저 켜기 (backend/README.md 참고, `--host 0.0.0.0` 꼭 붙이기)
+2. 앱 실행
+   ```
+   npx expo start
+   ```
+3. 휴대폰 Expo Go로 QR 스캔 (아이폰은 카메라로 스캔)
+4. "서버 연결 테스트" 버튼을 눌러 "서버 연결 성공!"이 나오면 OK
 
-휴대폰에서 Expo Go 앱으로 QR 코드를 찍으면 실행됩니다. (노트북과 휴대폰이 같은 와이파이)
+## 연결이 안 될 때
+
+- 노트북과 휴대폰이 같은 와이파이인지 확인
+- 휴대폰 브라우저에서 `http://내IP:8000/health`가 열리는지 확인
+- 학교·공공 와이파이는 기기끼리 연결이 막힐 수 있음 → 휴대폰 핫스팟 사용
+- `.env`를 바꾼 뒤에는 `npx expo start`를 다시 실행
+- 아이폰: 설정 → 개인정보 보호 및 보안 → 로컬 네트워크 → Expo Go 켜기
