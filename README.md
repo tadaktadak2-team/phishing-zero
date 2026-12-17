@@ -27,10 +27,13 @@ phishing-zero/
 
 ## 협업 규칙
 
-- `main`에 바로 올리지 않고, 브랜치를 만들어 작업한 뒤 PR로 합치기
-- 브랜치 이름: `feat/기능이름`, `fix/버그이름`, `docs/문서이름`
-- 커밋 메시지: `feat:` 새 기능 / `fix:` 버그 수정 / `docs:` 문서 / `chore:` 설정 / `refactor:` 구조 정리
+- 브랜치: `main`(완성본) / `develop`(개발 통합) / `feature/도메인명`(내 작업)
+- `main`, `develop`에는 직접 push하지 않고 PR로만 합치기
+- PR 방향은 항상 `feature/내브랜치 → develop`
+- 브랜치 이름 예: `feature/security`, `feature/explain`, `feature/classifier`, `feature/check`
+- 커밋 메시지: `feat:` 새 기능 / `fix:` 버그 수정 / `refactor:` 구조 정리 / `docs:` 문서 / `test:` 테스트 / `chore:` 설정
 - API 키는 `.env`에만 넣고 절대 올리지 않기 (`.env.example` 참고)
+- 자세한 내용은 구글 독스의 깃허브 사용설명서 참고
 
 ## 팀
 
